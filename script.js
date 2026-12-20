@@ -254,11 +254,12 @@
 
   const commands = [
     { icon: 'A', title: 'About', hint: 'A little context — who I am', tag: 'Jump', keys: 'about me intro 01', run: () => go('#about') },
-    { icon: 'W', title: 'Selected Work', hint: 'Six builds & case studies', tag: 'Jump', keys: 'work projects case studies 02', run: () => go('#work') },
-    { icon: 'H', title: 'Honours', hint: 'Hackathon results & recognition', tag: 'Jump', keys: 'honours awards achievements hackathon 03', run: () => go('#honours') },
-    { icon: 'T', title: 'Toolkit', hint: 'Tools and technologies I build with', tag: 'Jump', keys: 'toolkit skills tech stack 04', run: () => go('#toolkit') },
-    { icon: 'J', title: 'Journey', hint: 'Education & experience timeline', tag: 'Jump', keys: 'journey education experience timeline 05', run: () => go('#journey') },
-    { icon: 'C', title: 'Contact', hint: "Have an idea? Let's build something.", tag: 'Jump', keys: 'contact email hire hello 06', run: () => go('#contact') },
+    { icon: 'W', title: 'Selected Work', hint: 'Ten builds & case studies', tag: 'Jump', keys: 'work projects case studies builds 02', run: () => go('#work') },
+    { icon: 'H', title: 'Honours', hint: 'Hackathon results & recognition', tag: 'Jump', keys: 'honours awards achievements hackathon medals 03', run: () => go('#honours') },
+    { icon: 'T', title: 'Toolkit', hint: 'Tools, cloud & skills I build with', tag: 'Jump', keys: 'toolkit skills tech stack cloud gcp 04', run: () => go('#toolkit') },
+    { icon: 'J', title: 'Journey', hint: 'Education, experience & certifications', tag: 'Jump', keys: 'journey education experience timeline certifications certificates 05', run: () => go('#journey') },
+    { icon: 'L', title: 'On LinkedIn', hint: 'Latest posts, hackathon wins & community', tag: 'Jump', keys: 'linkedin activity posts feed social 06', run: () => go('#activity') },
+    { icon: 'C', title: 'Contact', hint: "Have an idea? Let's build something.", tag: 'Jump', keys: 'contact email hire hello 07', run: () => go('#contact') },
     { icon: '@', title: 'Email Aditya', hint: 'gamedevaadi@gmail.com', tag: 'Open', keys: 'email mail gmail contact', run: () => { window.location.href = 'mailto:gamedevaadi@gmail.com'; } },
     { icon: '⧉', title: 'Copy email address', hint: 'gamedevaadi@gmail.com → clipboard', tag: 'Action', keys: 'copy clipboard email', run: copyEmail },
     { icon: '↗', title: 'Open GitHub', hint: 'github.com/gamedevaadi', tag: 'Open', keys: 'github code repos source', run: () => window.open('https://github.com/gamedevaadi', '_blank', 'noopener') },
