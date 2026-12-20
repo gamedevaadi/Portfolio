@@ -7,6 +7,7 @@
 <meta name="description" content="Aditya Kumar —Aspiring software developer with interest in tech, programming and innovation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300;1,9..144,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/portrait.webp" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -17,10 +18,50 @@
 
 <!-- HERO -->
 <header class="hero" id="top">
-  <div class="copy">
-    <div class="eyebrow">Aspiring Software Developer</div>
-    <h1 id="h1" aria-label="Aditya Kumar"></h1>
-    <div class="role" id="role"></div>
+  <div class="hero-inner">
+    <div class="copy">
+      <p class="avail"><span class="avail-dot" aria-hidden="true"></span>Open to opportunities</p>
+      <div class="eyebrow">Aspiring Software Developer</div>
+      <h1 id="h1" aria-label="Aditya Kumar"></h1>
+      <div class="role" id="role">Building for the <em>web</em>, exploring <em>AI</em>.</div>
+      <p class="lede">Aspiring software developer and tech enthusiast with an interest in web development, AI and building innovative products.</p>
+      <div class="cta-row">
+        <a class="cta primary" href="#projects">View my work
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="cta ghost" href="#contact">Get in touch</a>
+      </div>
+      <ul class="hero-facts" aria-label="Quick facts">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.6 7-11.4A7 7 0 0 0 5 9.6C5 15.4 12 21 12 21Z"/><circle cx="12" cy="9.6" r="2.4"/></svg>Bhilai, India</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5L2 9Z"/><path d="M6 11.2V16c1.6 1.6 3.7 2.4 6 2.4s4.4-.8 6-2.4v-4.8M22 9v6"/></svg>IIT Bhilai</li>
+      </ul>
+    </div>
+
+    <div class="hero-visual" id="visual">
+      <figure class="portrait" id="portrait">
+        <div class="portrait-enter">
+          <div class="portrait-float">
+            <div class="portrait-stage">
+              <div class="portrait-aura" aria-hidden="true"></div>
+              <div class="portrait-outline" aria-hidden="true"></div>
+              <div class="portrait-frame">
+                <picture>
+                  <source srcset="assets/portrait.webp" type="image/webp">
+                  <img src="assets/portrait.jpg" width="560" height="840" alt="Aditya Kumar in a blue kurta and glasses, looking down while adjusting his sleeve" fetchpriority="high" decoding="async">
+                </picture>
+                <span class="portrait-wash" aria-hidden="true"></span>
+              </div>
+              <span class="portrait-tag portrait-edu">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5L2 9Z"/><path d="M6 11.2V16c1.6 1.6 3.7 2.4 6 2.4s4.4-.8 6-2.4v-4.8"/></svg>IIT Bhilai</span>
+              <span class="portrait-tag portrait-dev" aria-hidden="true"><b>&lt;/&gt;</b></span>
+            </div>
+          </div>
+        </div>
+        <div class="exp-badge">
+          <span class="exp-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.5 7.5 4 12l4.5 4.5M15.5 7.5 20 12l-4.5 4.5M13.6 5.5l-3.2 13"/></svg></span>
+          <span class="exp-text"><small>Currently</small><strong>Building Digital Experiences</strong></span>
+        </div>
+      </figure>
+    </div>
   </div>
 
   <div class="scene" id="scene">
