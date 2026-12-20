@@ -3,202 +3,623 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aditya Kumar</title>
-<meta name="description" content="Aditya Kumar —Aspiring software developer with interest in tech, programming and innovation.">
+<title>Aditya Kumar — Aspiring Software Developer</title>
+<meta name="description" content="Portfolio of Aditya Kumar — aspiring software developer and IIT Bhilai undergraduate building for the web, exploring AI and turning ideas into products. Selected work, hackathon honours and ways to connect.">
+<meta name="author" content="Aditya Kumar">
+<meta name="theme-color" content="#F2ECE1">
+<link rel="canonical" href="https://adiityakumarrr.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aditya Kumar">
+<meta property="og:title" content="Aditya Kumar — Aspiring Software Developer">
+<meta property="og:description" content="IIT Bhilai undergraduate building for the web, exploring AI and turning ideas into products. Selected work, hackathon honours and ways to connect.">
+<meta property="og:url" content="https://adiityakumarrr.vercel.app/">
+<meta property="og:image" content="https://adiityakumarrr.vercel.app/assets/portrait.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Aditya Kumar — Aspiring Software Developer">
+<meta name="twitter:description" content="IIT Bhilai undergraduate building for the web, exploring AI and turning ideas into products.">
+<meta name="twitter:image" content="https://adiityakumarrr.vercel.app/assets/portrait.jpg">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300;1,9..144,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/portrait.webp" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Aditya Kumar",
+  "jobTitle": "Aspiring Software Developer",
+  "email": "mailto:gamedevaadi@gmail.com",
+  "url": "https://adiityakumarrr.vercel.app/",
+  "sameAs": ["https://github.com/gamedevaadi", "https://www.linkedin.com/in/adiityakumarrr/"],
+  "alumniOf": ["Indian Institute of Technology Bhilai", "Delhi Public School, Haridwar"],
+  "address": { "@type": "PostalAddress", "addressLocality": "Bhilai", "addressRegion": "Chhattisgarh", "addressCountry": "IN" },
+  "knowsAbout": ["Web Development", "Software Engineering", "Artificial Intelligence", "HTML", "CSS", "JavaScript", "Python", "C"]
+}
+</script>
 </head>
 <body>
-<div class="grain"></div>
-<div class="glow" id="glow"></div>
+<a class="skip" href="#main">Skip to content</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="glow" id="glow" aria-hidden="true"></div>
+<div class="scroll-progress" id="progress" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
 
-<nav id="nav"><b>Aditya Kumar</b><a href="#about" class="h">About</a><a href="#projects">Projects</a><a href="#skills" class="h">Skills</a><a href="#contact">Contact</a></nav>
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="Aditya Kumar — back to top">
+      <span class="brand-mark" aria-hidden="true">A</span>
+      <span class="brand-name">Aditya Kumar</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#about" data-nav="about"><span>01</span> About</a>
+      <a href="#work" data-nav="work"><span>02</span> Work</a>
+      <a href="#honours" data-nav="honours"><span>03</span> Honours</a>
+      <a href="#toolkit" data-nav="toolkit"><span>04</span> Toolkit</a>
+      <a href="#journey" data-nav="journey"><span>05</span> Journey</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="pal-open" type="button" aria-label="Open command palette" title="Command palette (/)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <kbd>/</kbd>
+      </button>
+      <a class="nav-cta" href="#contact">Let's talk <span aria-hidden="true">↗</span></a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- MOBILE MENU -->
+<div class="m-menu" id="mobile-menu" aria-hidden="true">
+  <nav class="m-links" aria-label="Mobile">
+    <a href="#about"><small>01</small> About</a>
+    <a href="#work"><small>02</small> Work</a>
+    <a href="#honours"><small>03</small> Honours</a>
+    <a href="#toolkit"><small>04</small> Toolkit</a>
+    <a href="#journey"><small>05</small> Journey</a>
+    <a href="#contact"><small>06</small> Contact</a>
+  </nav>
+  <div class="m-foot">
+    <a href="mailto:gamedevaadi@gmail.com">gamedevaadi@gmail.com</a>
+    <div class="m-socials">
+      <a href="https://www.linkedin.com/in/adiityakumarrr/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://github.com/gamedevaadi" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="assets/Aditya-Kumar-Resume.pdf" download>Résumé ↓</a>
+    </div>
+  </div>
+</div>
+
+<main id="main">
 
 <!-- HERO -->
-<header class="hero" id="top">
+<section class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true">
+    <span class="hero-grid"></span>
+    <span class="hero-orb orb-a" data-px="0.3" data-py="0.2"></span>
+    <span class="hero-orb orb-b" data-px="-0.25" data-py="0.35"></span>
+    <span class="hero-word">portfolio</span>
+  </div>
+
   <div class="hero-inner">
-    <div class="copy">
-      <p class="avail"><span class="avail-dot" aria-hidden="true"></span>Open to opportunities</p>
-      <div class="eyebrow">Aspiring Software Developer</div>
-      <h1 id="h1" aria-label="Aditya Kumar"></h1>
-      <div class="role" id="role">Building for the <em>web</em>, exploring <em>AI</em>.</div>
-      <p class="lede">Aspiring software developer and tech enthusiast with an interest in web development, AI and building innovative products.</p>
-      <div class="cta-row">
-        <a class="cta primary" href="#projects">View my work
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="cta ghost" href="#contact">Get in touch</a>
+    <div class="hero-copy">
+      <p class="avail hero-in" style="--d:.05s"><span class="dot" aria-hidden="true"></span>Open to opportunities</p>
+      <p class="hero-role hero-in" style="--d:.12s"><span>Aspiring Software Developer</span><i aria-hidden="true"></i><span>Bhilai, India</span></p>
+      <h1 class="hero-title" aria-label="Aditya Kumar">
+        <span class="line"><span class="word" style="--d:.18s">Aditya</span></span>
+        <span class="line line-2"><span class="word word-italic" style="--d:.28s">Kumar</span><span class="title-mark hero-in" style="--d:.7s" aria-hidden="true">✦</span></span>
+      </h1>
+      <p class="hero-interests hero-in" style="--d:.42s">
+        <span>Software Engineering</span><b aria-hidden="true">/</b>
+        <span>Web Development</span><b aria-hidden="true">/</b>
+        <span>AI</span><b aria-hidden="true">/</b>
+        <span>Building Products</span>
+      </p>
+      <p class="hero-lede hero-in" style="--d:.5s">I'm Aditya — a developer and tech enthusiast who enjoys turning ideas into products. From campus utilities to AI-powered tools, I like building things that are useful, thoughtful and a little bit fun.</p>
+      <div class="hero-cta hero-in" style="--d:.6s">
+        <a class="btn btn-solid magnetic" href="#work"><span>Explore My Work</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg></a>
+        <a class="btn btn-line magnetic" href="#contact"><span>Get In Touch</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
-      <ul class="hero-facts" aria-label="Quick facts">
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.6 7-11.4A7 7 0 0 0 5 9.6C5 15.4 12 21 12 21Z"/><circle cx="12" cy="9.6" r="2.4"/></svg>Bhilai, India</li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5L2 9Z"/><path d="M6 11.2V16c1.6 1.6 3.7 2.4 6 2.4s4.4-.8 6-2.4v-4.8M22 9v6"/></svg>IIT Bhilai</li>
-      </ul>
+      <div class="hero-meta hero-in" style="--d:.7s">
+        <a class="resume-link" href="assets/Aditya-Kumar-Resume.pdf" download>
+          <span class="resume-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></span>
+          <span><small>PDF · one page</small><strong>Download Résumé</strong></span>
+        </a>
+        <ul class="hero-facts" aria-label="Quick facts">
+          <li><span>Student at</span><strong>IIT Bhilai</strong></li>
+          <li><span>Class of</span><strong>2030</strong></li>
+        </ul>
+      </div>
     </div>
 
-    <div class="hero-visual" id="visual">
-      <figure class="portrait" id="portrait">
-        <div class="portrait-enter">
-          <div class="portrait-float">
-            <div class="portrait-stage">
-              <div class="portrait-aura" aria-hidden="true"></div>
-              <div class="portrait-outline" aria-hidden="true"></div>
-              <div class="portrait-frame">
-                <picture>
-                  <source srcset="assets/portrait.webp" type="image/webp">
-                  <img src="assets/portrait.jpg" width="560" height="840" alt="Aditya Kumar in a blue kurta and glasses, looking down while adjusting his sleeve" fetchpriority="high" decoding="async">
-                </picture>
-                <span class="portrait-wash" aria-hidden="true"></span>
-              </div>
-              <span class="portrait-tag portrait-edu">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5L2 9Z"/><path d="M6 11.2V16c1.6 1.6 3.7 2.4 6 2.4s4.4-.8 6-2.4v-4.8"/></svg>IIT Bhilai</span>
-              <span class="portrait-tag portrait-dev" aria-hidden="true"><b>&lt;/&gt;</b></span>
+    <div class="hero-visual" id="visual" aria-label="Portrait of Aditya Kumar">
+      <div class="visual-stage">
+        <span class="arch arch-back" aria-hidden="true"></span>
+        <span class="arch arch-line" aria-hidden="true"></span>
+        <span class="editorial-note note-a" aria-hidden="true">turning ideas<br>into reality</span>
+
+        <figure class="portrait-wrap" data-tilt>
+          <div class="portrait-parallax" data-parallax="14">
+            <div class="portrait-shadow" aria-hidden="true"></div>
+            <div class="portrait-frame">
+              <picture>
+                <source srcset="assets/portrait.webp" type="image/webp">
+                <img src="assets/portrait.jpg" width="560" height="840" alt="Aditya Kumar in a blue kurta and glasses, looking down while adjusting his sleeve" fetchpriority="high" decoding="async">
+              </picture>
+              <span class="portrait-tone" aria-hidden="true"></span>
+            </div>
+          </div>
+          <figcaption class="portrait-cap">
+            <span class="cap-index">Fig. 01</span>
+            <span class="cap-text">Aditya Kumar — IIT Bhilai</span>
+          </figcaption>
+        </figure>
+
+        <div class="sticker sticker-rot" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <defs><path id="circ" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+            <text><textPath href="#circ" startOffset="0">OPEN TO OPPORTUNITIES • LET'S BUILD • </textPath></text>
+          </svg>
+          <span class="sticker-core">
+            <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </span>
+        </div>
+
+        <div class="float-card card-code" aria-hidden="true">
+          <div class="fc-top"><span class="fc-dots"><i></i><i></i><i></i></span><span>currently.js</span></div>
+          <pre><code><span class="c-k">const</span> aditya = {
+  focus: <span class="c-s">"web + AI"</span>,
+  status: <span class="c-s">"building"</span>,
+  based: <span class="c-s">"Bhilai, IN"</span>
+};</code></pre>
+        </div>
+
+        <div class="float-card card-pill" aria-hidden="true">
+          <span class="pill-ic"><svg viewBox="0 0 24 24"><path d="M8.5 7.5 4 12l4.5 4.5M15.5 7.5 20 12l-4.5 4.5M13.6 5.5l-3.2 13"/></svg></span>
+          <span><small>Currently</small><strong>Building digital experiences</strong></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <a class="scroll-cue" href="#about" aria-label="Scroll to About">
+    <span class="cue-mouse" aria-hidden="true"><i></i></span>
+    <span class="cue-text">Scroll to explore</span>
+    <span class="cue-line" aria-hidden="true"></span>
+  </a>
+</section>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <div class="ticker-group">
+      <span>Turning Ideas Into Reality</span><i>✦</i>
+      <span class="t-italic">Web Development</span><i>✦</i>
+      <span>Software Engineering</span><i>✦</i>
+      <span class="t-italic">Artificial Intelligence</span><i>✦</i>
+      <span>Building Products</span><i>✦</i>
+      <span class="t-italic">Turning Ideas Into Reality</span><i>✦</i>
+    </div>
+    <div class="ticker-group">
+      <span>Turning Ideas Into Reality</span><i>✦</i>
+      <span class="t-italic">Web Development</span><i>✦</i>
+      <span>Software Engineering</span><i>✦</i>
+      <span class="t-italic">Artificial Intelligence</span><i>✦</i>
+      <span>Building Products</span><i>✦</i>
+      <span class="t-italic">Turning Ideas Into Reality</span><i>✦</i>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about section" id="about">
+  <div class="wrap">
+    <header class="sec-head" data-reveal>
+      <span class="sec-label"><i>01</i>About</span>
+      <span class="sec-note">A little context</span>
+    </header>
+
+    <div class="about-grid">
+      <div class="about-lead">
+        <h2 class="display" data-reveal>Hello, I'm <em>Aditya</em> — a developer who likes to take an idea and <em>make it real.</em></h2>
+      </div>
+      <div class="about-body">
+        <p data-reveal>I'm an undergraduate at the <strong>Indian Institute of Technology Bhilai</strong>, where I'm studying Mechanical Engineering and spending most of my time outside class writing code, exploring AI and shipping products.</p>
+        <p data-reveal>My interests sit where <strong>software engineering, web development and product thinking</strong> meet. I enjoy the whole arc of a build — from the first rough idea and late-night bugs to the moment someone actually uses what I made. Lately that has meant campus utilities, club websites and AI-powered tools.</p>
+        <p data-reveal>Hackathons are where I learn fastest. They've pushed me to design under pressure, work with teams, and finish things. When I'm away from the keyboard, you'll probably find me at the table tennis table or involved with the Google Cloud community on campus.</p>
+        <p class="about-sign" data-reveal><span aria-hidden="true">—</span> Aditya Kumar, Bhilai</p>
+      </div>
+    </div>
+
+    <dl class="about-facts">
+      <div data-reveal style="--i:0"><dt>Based in</dt><dd>Bhilai, Chhattisgarh <span>India</span></dd></div>
+      <div data-reveal style="--i:1"><dt>Studying</dt><dd>Mechanical Engineering <span>IIT Bhilai · Class of 2030</span></dd></div>
+      <div data-reveal style="--i:2"><dt>Focused on</dt><dd>Software, Web &amp; AI <span>Building things people use</span></dd></div>
+      <div data-reveal style="--i:3"><dt>Off the clock</dt><dd>Table tennis &amp; community <span>Google Cloud Study Jam</span></dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="work section" id="work">
+  <div class="wrap">
+    <header class="sec-head" data-reveal>
+      <span class="sec-label"><i>02</i>Selected Work</span>
+      <span class="sec-note">Six builds · case studies</span>
+    </header>
+
+    <div class="work-intro">
+      <h2 class="display" data-reveal>Things I've <em>made.</em></h2>
+      <p data-reveal>From club websites and campus utilities to AI-powered products — each of these started as a problem worth solving. Here's what they do and how they were built.</p>
+    </div>
+
+    <div class="work-grid">
+
+      <!-- DesignX -->
+      <article class="project p-feature" data-reveal>
+        <a class="p-media" href="https://designx-iitbhilai.vercel.app" target="_blank" rel="noopener" aria-label="Open the DesignX website">
+          <div class="p-chrome" aria-hidden="true">
+            <span class="p-dots"><i></i><i></i><i></i></span>
+            <span class="p-url">designx-iitbhilai.vercel.app</span>
+            <span class="p-go"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+          </div>
+          <div class="p-shot">
+            <img src="assets/projects/p-designx.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Homepage of the DesignX website showing the headline 'DesignX — IIT Bhilai's digital arts and design club'">
+          </div>
+          <span class="p-ribbon"><b>3rd</b> OpenLake 24-hour Hackathon</span>
+        </a>
+        <div class="p-info">
+          <div class="p-top"><span class="p-cat">01 / Club Website</span><span class="p-kind">Design · Community</span></div>
+          <h3 class="p-title">DesignX <em>IIT Bhilai</em></h3>
+          <p class="p-desc">DesignX is the digital arts and design club of IIT Bhilai. I built the club's website as a home for everything it makes — a studio showcase, disciplines, team, archive, events and FAQ — with an unapologetically bold layout that lets the work speak first.</p>
+          <dl class="p-case">
+            <div><dt>The brief</dt><dd>Give a creative club a digital identity as strong as its posters, and tell the story of what DesignX is and why it matters on campus.</dd></div>
+            <div><dt>What I built</dt><dd>A responsive, animation-led site with a studio showcase, member profiles, an event archive and a smooth single-page flow from story to work to people.</dd></div>
+          </dl>
+          <ul class="p-tags" aria-label="Technologies used"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+          <div class="p-links">
+            <a class="plink plink-solid magnetic" href="https://designx-iitbhilai.vercel.app" target="_blank" rel="noopener"><span>Visit live site</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            <a class="plink" href="https://github.com/gamedevaadi/designx-iitbhilai" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.5-4-2.5-6-3m12 6v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V22"/></svg>Source on GitHub</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Khoj -->
+      <article class="project p-khoj" data-reveal>
+        <div class="p-media p-media-static">
+          <div class="p-chrome" aria-hidden="true">
+            <span class="p-dots"><i></i><i></i><i></i></span>
+            <span class="p-url">Khoj — IIT Bhilai Lost &amp; Found</span>
+            <span class="p-go"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+          </div>
+          <div class="p-shot">
+            <img src="assets/projects/p-khoj.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Khoj lost and found homepage reading 'Lost something? Let's find it.' with a search bar and open lost-item reports">
+          </div>
+        </div>
+        <div class="p-info">
+          <div class="p-top"><span class="p-cat">02 / Campus Utility</span><span class="p-kind">Product · Supabase</span></div>
+          <h3 class="p-title">Khoj <em>Lost &amp; Found</em></h3>
+          <p class="p-desc">Losing something on a big campus shouldn't mean posting into half a dozen group chats. Khoj is a community-powered lost-and-found for IIT Bhilai: post a lost-item report, browse open reports, and search by category, location or date until it finds its way home.</p>
+          <ul class="p-points">
+            <li>Post lost items with photo, category, location and date</li>
+            <li>Browse and filter open reports in real time</li>
+            <li>Sign in to manage your own reports with My Reports</li>
+            <li>Backed by Supabase Auth, Postgres and Storage</li>
+          </ul>
+          <ul class="p-tags" aria-label="Technologies used"><li>JavaScript</li><li>Vite</li><li>Supabase</li><li>PostgreSQL</li></ul>
+        </div>
+      </article>
+
+      <!-- Medly -->
+      <article class="project p-medly" data-reveal>
+        <a class="p-media" href="https://medly-ai-theta.vercel.app" target="_blank" rel="noopener" aria-label="Open the Medly live site">
+          <div class="p-chrome" aria-hidden="true">
+            <span class="p-dots"><i></i><i></i><i></i></span>
+            <span class="p-url">medly-ai-theta.vercel.app</span>
+            <span class="p-go"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+          </div>
+          <div class="p-shot p-shot-medly">
+            <img src="assets/projects/p-medly.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Medly sign-in page with the headline 'Welcome to MEDLY — Your Care, Clearly'">
+          </div>
+        </a>
+        <div class="p-info">
+          <div class="p-top"><span class="p-cat">03 / Health Product</span><span class="p-kind">AI · Python</span></div>
+          <h3 class="p-title">Medly <em>Your care, clearly</em></h3>
+          <p class="p-desc">Medly is a personal health companion that brings prescriptions, dose tracking and health records into one calm place. It adds multilingual voice guidance, nearby-care lookup and an AI assistant for questions about your medicines.</p>
+          <ul class="p-tags" aria-label="Technologies used"><li>Python</li><li>FastAPI</li><li>Supabase</li><li>JavaScript</li><li>LLM APIs</li></ul>
+          <div class="p-links">
+            <a class="plink plink-solid magnetic" href="https://medly-ai-theta.vercel.app" target="_blank" rel="noopener"><span>Visit live site</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            <a class="plink" href="https://github.com/gamedevaadi/Medly" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.5-4-2.5-6-3m12 6v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V22"/></svg>Source on GitHub</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Readme-Me -->
+      <article class="project p-readme" data-reveal>
+        <a class="p-media" href="https://readme-me-olive.vercel.app" target="_blank" rel="noopener" aria-label="Open the Readme-Me live site">
+          <div class="p-chrome" aria-hidden="true">
+            <span class="p-dots"><i></i><i></i><i></i></span>
+            <span class="p-url">readme-me-olive.vercel.app</span>
+            <span class="p-go"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+          </div>
+          <div class="p-shot">
+            <img src="assets/projects/p-readme.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Readme-Me landing page with a bold headline introducing the AI career profile and resume builder">
+          </div>
+        </a>
+        <div class="p-info">
+          <div class="p-top"><span class="p-cat">04 / AI Career Tool</span><span class="p-kind">Product · TypeScript</span></div>
+          <h3 class="p-title">Readme-Me <em>Your career, written well</em></h3>
+          <p class="p-desc">Readme-Me turns your real experience into a career story. Import your GitHub and LinkedIn, sit through a guided career interview, then generate a polished résumé with templates and PDF export — plus a personal portfolio site you can publish in a click.</p>
+          <ul class="p-tags" aria-label="Technologies used"><li>TypeScript</li><li>AI</li><li>Web App</li></ul>
+          <div class="p-links">
+            <a class="plink plink-solid magnetic" href="https://readme-me-olive.vercel.app" target="_blank" rel="noopener"><span>Visit live site</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            <a class="plink" href="https://github.com/gamedevaadi/Readme-Me" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.5-4-2.5-6-3m12 6v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V22"/></svg>Source on GitHub</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Health Centre -->
+      <article class="project p-health" data-reveal>
+        <div class="p-media p-media-cover">
+          <div class="p-shot">
+            <img src="assets/projects/p-health.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Editorial project cover for the IIT Bhilai Health Centre website, featuring an appointment pass card and the headline 'Health Centre.'">
+          </div>
+          <span class="p-ribbon p-ribbon-green"><b>Top 5</b> of 31 teams · MLH Hacktoberfest</span>
+        </div>
+        <div class="p-info">
+          <div class="p-top"><span class="p-cat">05 / Campus Healthcare</span><span class="p-kind">Hackathon Build</span></div>
+          <h3 class="p-title">IIT Bhilai <em>Health Centre</em></h3>
+          <p class="p-desc">A healthcare portal for IIT Bhilai students. Check doctor availability, view appointment slots, book appointments online and find contact details — with a Gemma-powered assistant that answers health-centre questions in plain language.</p>
+          <ul class="p-tags" aria-label="Technologies used"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Python</li><li>Gemma AI</li></ul>
+        </div>
+      </article>
+
+      <!-- Windows 98 -->
+      <article class="project p-win98" data-reveal>
+        <a class="p-media" href="https://windows98demo.vercel.app" target="_blank" rel="noopener" aria-label="Open the Windows 98 Simulator live site">
+          <div class="p-chrome" aria-hidden="true">
+            <span class="p-dots"><i></i><i></i><i></i></span>
+            <span class="p-url">windows98demo.vercel.app</span>
+            <span class="p-go"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+          </div>
+          <div class="p-shot p-shot-win">
+            <img src="assets/projects/p-windows98.webp" width="1100" height="688" loading="lazy" decoding="async" alt="Windows 98 Simulator running in the browser, showing the classic desktop with a welcome dialog and the Start menu">
+          </div>
+        </a>
+        <div class="p-info p-info-row">
+          <div>
+            <div class="p-top"><span class="p-cat">06 / Web Experiment</span><span class="p-kind">Playful · TypeScript</span></div>
+            <h3 class="p-title">Windows 98 <em>Simulator</em></h3>
+          </div>
+          <div>
+            <p class="p-desc">A browser-based love letter to Windows 98. Boot up, log in and land on the classic desktop — complete with the Start menu, taskbar, draggable windows and familiar apps — rebuilt as a playful front-end experiment in nostalgia.</p>
+            <ul class="p-tags" aria-label="Technologies used"><li>TypeScript</li><li>Web App</li><li>UI Engineering</li></ul>
+            <div class="p-links">
+              <a class="plink plink-solid magnetic" href="https://windows98demo.vercel.app" target="_blank" rel="noopener"><span>Visit live site</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+              <a class="plink" href="https://github.com/gamedevaadi/windows98demo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.5-4-2.5-6-3m12 6v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V22"/></svg>Source on GitHub</a>
             </div>
           </div>
         </div>
-        <div class="exp-badge">
-          <span class="exp-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.5 7.5 4 12l4.5 4.5M15.5 7.5 20 12l-4.5 4.5M13.6 5.5l-3.2 13"/></svg></span>
-          <span class="exp-text"><small>Currently</small><strong>Building Digital Experiences</strong></span>
-        </div>
-      </figure>
+      </article>
+
     </div>
-  </div>
-
-  <div class="scene" id="scene">
-    <div class="blob" style="left:-8%;bottom:6%;width:46%;height:46%;background:radial-gradient(circle,#ffd58e,#8bbce2 60%,transparent 72%);--dx:60px;--dy:-30px" data-p="14"></div>
-    <div class="blob" style="left:34%;bottom:-6%;width:40%;height:44%;background:radial-gradient(circle,#d8f0f4,#5798ce 60%,transparent 72%);--dx:-50px;--dy:-20px;animation-duration:18s" data-p="22"></div>
-    <div class="blob" style="right:-6%;bottom:8%;width:38%;height:40%;background:radial-gradient(circle,#ffd6ad,#ec8b4b 60%,transparent 72%);--dx:-40px;--dy:-30px;animation-duration:12s" data-p="10"></div>
-    <div class="blob" style="left:22%;bottom:24%;width:26%;height:28%;background:radial-gradient(circle,#d6e8f7,#69b5a8 62%,transparent 72%);--dx:30px;--dy:-40px;animation-duration:16s" data-p="18"></div>
-    <div class="dark-hill l"></div><div class="dark-hill"></div>
-
-    <svg class="castle" id="castle" viewBox="0 0 640 420" aria-hidden="true">
-      <defs>
-        <linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8f4ff"/><stop offset="1" stop-color="#78a9d1" stop-opacity=".18"/></linearGradient>
-        <linearGradient id="sd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#47769c"/><stop offset="1" stop-color="#47769c" stop-opacity="0"/></linearGradient>
-      </defs>
-      <g fill="url(#sg)">
-        <g class="sp"><path d="M300 10 L309 150 L318 150 L322 400 L284 400 L288 150 L292 150 Z"/><circle cx="305" cy="170" r="4" fill="#ec8b4b"/></g>
-        <g class="sp"><path d="M215 100 L226 190 L232 200 L240 400 L190 400 L198 200 L204 190 Z"/></g>
-        <g class="sp"><path d="M262 130 L270 200 L276 400 L246 400 L252 200 Z"/></g>
-        <g class="sp"><path d="M372 150 L382 220 L388 400 L350 400 L358 220 Z"/></g>
-        <g class="sp"><path d="M405 120 L416 400 L380 400 Z"/><path d="M409 300 q18 30 6 70" stroke="#69b5a8" stroke-width="10" fill="none" opacity=".7"/></g>
-        <g class="sp"><path d="M420 60 L428 190 L436 400 L396 400 Z" opacity=".0"/></g>
-      </g>
-      <g fill="url(#sd)">
-        <path d="M122 230 L130 400 L108 400 Z"/><path d="M458 260 L470 400 L444 400 Z"/><path d="M500 250 L508 400 L490 400 Z"/><path d="M518 260 L526 400 L506 400 Z"/>
-      </g>
-      <g class="wins" fill="#ffe27a"><rect class="win" x="298" y="220" width="6" height="12" rx="3" opacity="0" /><rect class="win" x="300" y="280" width="6" height="12" rx="3" opacity="0"/><rect class="win" x="214" y="260" width="6" height="12" rx="3" opacity="0"/><rect class="win" x="366" y="290" width="6" height="12" rx="3" opacity="0"/></g>
-    </svg>
-    <div class="mist"></div>
-    <div class="stip"></div>
-  </div>
-  <div class="scroll"><span>scroll</span><i></i></div>
-</header>
-
-<!-- ABOUT -->
-<section class="about" id="about">
-  <div class="wrap">
-    <div class="kicker rv">About</div>
-    <p class="statement" id="statement">Hi, I'm Aditya, an aspiring software developer and tech enthusiast with an interest in web development, AI and building innovative products.</p>
   </div>
 </section>
 
-<!-- CROWD -->
-<div class="crowd" id="crowd">
-  <svg id="crowdsvg" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1200 420" aria-hidden="true"><defs><filter id="bl1" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter><filter id="bl2"><feGaussianBlur stdDeviation="1.6"/></filter></defs><g id="people"></g></svg>
-  <div class="cap rv">"Turning Ideas Into Reality"</div>
+<!-- HONOURS -->
+<section class="honours section" id="honours">
+  <div class="wrap">
+    <header class="sec-head" data-reveal>
+      <span class="sec-label"><i>03</i>Honours</span>
+      <span class="sec-note">Hackathons &amp; recognition</span>
+    </header>
+
+    <div class="honours-intro">
+      <h2 class="display" data-reveal>Ideas that <em>placed.</em></h2>
+      <p data-reveal>Four moments from hackathons at IIT Bhilai where late nights, teamwork and quick thinking turned into results.</p>
+    </div>
+
+    <ol class="honour-list">
+      <li class="honour" data-reveal>
+        <div class="h-rank"><small>01</small><strong>1<sup>st</sup></strong></div>
+        <div class="h-main">
+          <span class="h-medal">First Position</span>
+          <h3>Gandhi Hackathon <em>— MERAZ 7.0</em></h3>
+          <p>First place at the Gandhi Hackathon, part of MERAZ 7.0 — IIT Bhilai's annual fest — organised by OpenLake.</p>
+        </div>
+        <div class="h-side"><span>Organised by</span><strong>OpenLake</strong><span>IIT Bhilai · MERAZ 7.0</span></div>
+      </li>
+      <li class="honour" data-reveal>
+        <div class="h-rank"><small>02</small><strong>2<sup>nd</sup></strong></div>
+        <div class="h-main">
+          <span class="h-medal">Second Position</span>
+          <h3>Alpha Arena <em>— MERAZ 7.0</em></h3>
+          <p>Second place in a trading-strategy challenge held as part of MERAZ 7.0 and organised by OpenLake. I built an AI-powered trading agent running risk-aware, long-only strategies in Python.</p>
+        </div>
+        <div class="h-side"><span>Organised by</span><strong>OpenLake</strong><span>IIT Bhilai · MERAZ 7.0</span></div>
+      </li>
+      <li class="honour" data-reveal>
+        <div class="h-rank"><small>03</small><strong>3<sup>rd</sup></strong></div>
+        <div class="h-main">
+          <span class="h-medal">Third Position</span>
+          <h3>OpenLake 24-Hour Hackathon</h3>
+          <p>Third place at OpenLake's 24-hour hackathon at IIT Bhilai, where I designed and built the DesignX club website in HTML, CSS and JavaScript.</p>
+        </div>
+        <div class="h-side"><span>Organised by</span><strong>OpenLake</strong><span>IIT Bhilai · 24 hours</span></div>
+      </li>
+      <li class="honour" data-reveal>
+        <div class="h-rank"><small>04</small><strong>Top 5</strong></div>
+        <div class="h-main">
+          <span class="h-medal">Top 5 of 31 teams</span>
+          <h3>MLH Hacktoberfest <em>— IIT Bhilai</em></h3>
+          <p>Finished in the top five out of 31 teams at Major League Hacking's Hacktoberfest hackathon at IIT Bhilai with the IIT Bhilai Health Centre website and its Gemma-powered assistant.</p>
+        </div>
+        <div class="h-side"><span>Organised by</span><strong>Major League Hacking</strong><span>IIT Bhilai · 31 teams</span></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- TOOLKIT -->
+<section class="toolkit section" id="toolkit">
+  <div class="wrap">
+    <header class="sec-head" data-reveal>
+      <span class="sec-label"><i>04</i>Toolkit</span>
+      <span class="sec-note">Tools, not trophies</span>
+    </header>
+
+    <div class="work-intro toolkit-intro">
+      <h2 class="display" data-reveal>What I <em>build with.</em></h2>
+      <p data-reveal>No progress bars and no invented percentages — just the tools I've actually shipped with, and what I use each one for.</p>
+    </div>
+
+    <div class="tool-grid">
+      <article class="tool-col" data-reveal>
+        <span class="tool-num">01</span>
+        <h3>Frontend</h3>
+        <p class="tool-note">Crafting interfaces that feel fast, clear and alive.</p>
+        <ul class="tool-list">
+          <li><span>HTML</span><small>Semantic structure &amp; accessibility</small></li>
+          <li><span>CSS</span><small>Layout, motion &amp; responsive design</small></li>
+          <li><span>JavaScript</span><small>Interactivity &amp; browser APIs</small></li>
+        </ul>
+      </article>
+      <article class="tool-col" data-reveal style="--i:1">
+        <span class="tool-num">02</span>
+        <h3>Programming</h3>
+        <p class="tool-note">Languages I reach for to solve problems and power back ends.</p>
+        <ul class="tool-list">
+          <li><span>Python</span><small>Scripts, APIs &amp; AI integrations</small></li>
+          <li><span>C</span><small>Programming fundamentals</small></li>
+        </ul>
+      </article>
+      <article class="tool-col" data-reveal style="--i:2">
+        <span class="tool-num">03</span>
+        <h3>Tools &amp; Platforms</h3>
+        <p class="tool-note">Where the work gets versioned, shipped and stored.</p>
+        <ul class="tool-list">
+          <li><span>Git</span><small>Version control &amp; collaboration</small></li>
+          <li><span>GitHub</span><small>Repositories &amp; open source</small></li>
+          <li><span>Vercel</span><small>Deployments &amp; live previews</small></li>
+          <li><span>Supabase</span><small>Auth, Postgres &amp; storage</small></li>
+        </ul>
+      </article>
+    </div>
+
+    <p class="tool-also" data-reveal>In projects, I've also worked with <span>FastAPI</span><span>Vite</span><span>REST APIs</span><span>LLM APIs</span><span>Gemma</span></p>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section class="journey section" id="journey">
+  <div class="wrap">
+    <header class="sec-head" data-reveal>
+      <span class="sec-label"><i>05</i>Journey</span>
+      <span class="sec-note">Education &amp; experience</span>
+    </header>
+
+    <div class="work-intro">
+      <h2 class="display" data-reveal>Still <em>learning.</em><br>Always <em>building.</em></h2>
+      <p data-reveal>Where I study, what I'm part of outside the classroom, and the milestones along the way.</p>
+    </div>
+
+    <ol class="timeline">
+      <li class="tl-item" data-reveal>
+        <div class="tl-meta"><span class="tl-tag">Education</span><span class="tl-when">Expected 2030</span></div>
+        <div class="tl-dot" aria-hidden="true"></div>
+        <div class="tl-body">
+          <h3>Indian Institute of Technology Bhilai <em>B.Tech · Mechanical Engineering</em></h3>
+          <p>Undergraduate at IIT Bhilai, expected to graduate in 2030. Most of my learning happens in the overlap of class, code and campus — building products for the community and testing ideas at hackathons.</p>
+          <ul class="tl-chips"><li>Core Member · Table Tennis</li><li>Volunteer · Google Cloud Community</li><li>Hackathons · OpenLake &amp; MLH</li></ul>
+        </div>
+      </li>
+      <li class="tl-item" data-reveal>
+        <div class="tl-meta"><span class="tl-tag">Experience</span><span class="tl-when">Ongoing</span></div>
+        <div class="tl-dot" aria-hidden="true"></div>
+        <div class="tl-body">
+          <h3>Volunteer <em>Google Cloud Community</em></h3>
+          <p>Involved with the Google Cloud community on campus and took part in the Google Cloud Study Jam — learning cloud fundamentals alongside a community of students and picking up a certificate along the way.</p>
+          <ul class="tl-chips"><li>Google Cloud Study Jam</li><li>Community &amp; events</li></ul>
+        </div>
+      </li>
+      <li class="tl-item" data-reveal>
+        <div class="tl-meta"><span class="tl-tag">Education</span><span class="tl-when">Class XII</span></div>
+        <div class="tl-dot" aria-hidden="true"></div>
+        <div class="tl-body">
+          <h3>Delhi Public School, Haridwar <em>CBSE · Senior Secondary</em></h3>
+          <p>Completed senior secondary education with <strong>81.8%</strong> in the CBSE board examinations.</p>
+        </div>
+      </li>
+      <li class="tl-item" data-reveal>
+        <div class="tl-meta"><span class="tl-tag">Education</span><span class="tl-when">Class X</span></div>
+        <div class="tl-dot" aria-hidden="true"></div>
+        <div class="tl-body">
+          <h3>Delhi Public School <em>CBSE · Secondary</em></h3>
+          <p>Completed secondary education with <strong>94.6%</strong> in the CBSE board examinations.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-bg" aria-hidden="true"><span class="c-orb c-orb-a"></span><span class="c-orb c-orb-b"></span></div>
+  <div class="wrap">
+    <header class="sec-head sec-head-light" data-reveal>
+      <span class="sec-label"><i>06</i>Contact</span>
+      <span class="sec-note">Open to opportunities</span>
+    </header>
+
+    <div class="contact-main">
+      <h2 class="contact-title" data-reveal>Have an idea?<br><em>Let's build</em> something.</h2>
+      <div class="contact-side">
+        <p data-reveal>Whether it's an internship, a collaboration, a hackathon team or just a project you think is cool — my inbox is always open. I'd love to hear what you're building.</p>
+        <a class="contact-mail magnetic" href="mailto:gamedevaadi@gmail.com" data-reveal>
+          <span class="cm-label">Say hello</span>
+          <span class="cm-address">gamedevaadi@gmail.com</span>
+          <span class="cm-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+        </a>
+      </div>
+    </div>
+
+    <div class="contact-links">
+      <a class="cl" href="mailto:gamedevaadi@gmail.com" data-reveal><small>Email</small><strong>gamedevaadi@gmail.com</strong><span class="cl-arrow" aria-hidden="true">↗</span></a>
+      <a class="cl" href="https://www.linkedin.com/in/adiityakumarrr/" target="_blank" rel="noopener" data-reveal style="--i:1"><small>LinkedIn</small><strong>/in/adiityakumarrr</strong><span class="cl-arrow" aria-hidden="true">↗</span></a>
+      <a class="cl" href="https://github.com/gamedevaadi" target="_blank" rel="noopener" data-reveal style="--i:2"><small>GitHub</small><strong>@gamedevaadi</strong><span class="cl-arrow" aria-hidden="true">↗</span></a>
+      <div class="cl cl-static" data-reveal style="--i:3"><small>Location</small><strong>Bhilai, India</strong><span class="cl-note">IST · UTC+5:30</span></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="f-name" aria-hidden="true"><span>Aditya</span><em>Kumar</em></div>
+      <div class="f-row">
+        <small>© 2026 Aditya Kumar. All rights reserved.</small>
+        <small class="f-mid">Designed &amp; built from scratch — HTML, CSS &amp; JavaScript</small>
+        <a class="f-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+  </footer>
+</section>
+
+<!-- COMMAND PALETTE -->
+<div class="pal" id="pal" aria-hidden="true">
+  <div class="pbox" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="p-in">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <input id="pin" type="text" placeholder="Type a command or search…" autocomplete="off" spellcheck="false" aria-label="Command">
+      <kbd>ESC</kbd>
+    </div>
+    <div id="pout" class="pout" role="listbox" aria-label="Commands"></div>
+    <div class="p-foot" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> select</span><span><kbd>esc</kbd> close</span></div>
+  </div>
 </div>
-
-<!-- PROJECTS -->
-<section class="proj" id="projects">
-  <div class="wrap">
-    <div class="kicker rv">Projects</div>
-    <h2 class="rv">Things I've <em>made</em></h2>
-    <div class="cards">
-      <article class="card rv">
-        <div class="art" style="--a:linear-gradient(160deg,#edf7ff,#c7e1f5)"><span class="badge">Third Position</span>
-          <i style="left:-10%;top:30%;width:60%;height:70%;background:#ffc36b"></i><i style="right:-10%;top:-10%;width:60%;height:70%;background:#82b9e7"></i><i style="left:30%;bottom:-30%;width:50%;height:60%;background:#3976bd;animation-delay:-4s"></i></div>
-        <div class="in"><div class="tag">OpenLake 24-hour Hackathon &middot; IIT Bhilai</div><h3>Design-X Website</h3>
-          <p>This website is a space for showcasing the work, events, people and creative side of DesignX. From posters and digital art to UI/UX, illustrations, 3D work and visuals the website brings everything together in one place.</p>
-          <div class="pills"><span class="pill">HTML</span><span class="pill">CSS</span><span class="pill">JavaScript</span></div>
-          <a class="go" href="https://github.com/gamedevaadi/designx-iitbhilai" target="_blank" rel="noopener">View on GitHub &rarr;</a></div>
-      </article>
-      <article class="card rv">
-        <div class="art" style="--a:linear-gradient(160deg,#edf7ff,#c7e1f5)"><span class="badge">In Top 5</span>
-          <i style="left:20%;top:20%;width:50%;height:80%;background:#82b9e7"></i><i style="left:45%;top:30%;width:40%;height:70%;background:#ffc36b;animation-delay:-3s"></i><i style="left:-10%;top:50%;width:40%;height:60%;background:#3976bd"></i></div>
-        <div class="in"><div class="tag">Hacktober Fest &middot; MLH</div><h3>Health Centre</h3>
-          <p>A healthcare website for IIT Bhilai that lets students check doctor availability, view appointment slots, book appointments online and access contact details, with an integrated Gemma AI assistant to answer health centre related queries.</p>
-          <div class="pills"><span class="pill">Python</span><span class="pill">GEMMA AI</span></div>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- SKILLS -->
-<section class="skills" id="skills">
-  <div class="wrap">
-    <div class="kicker rv">Toolkit</div>
-    <h2 class="rv">What I <em>reach for</em></h2>
-    <div class="cloud" id="cloud">
-      <div class="rv"><h4>Web Development</h4><div class="pills"><span class="pill">HTML</span><span class="pill">CSS</span><span class="pill">JavaScript</span></div></div>
-      <div class="rv"><h4>Language</h4><div class="pills"><span class="pill">Python</span><span class="pill">C</span></div></div>
-      <div class="rv"><h4>Tools</h4><div class="pills"><span class="pill">Git</span><span class="pill">Github</span><span class="pill">Vercel</span><span class="pill">Netify</span><span class="pill">Supabase</span></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- RECOGNITION -->
-<section class="rec" id="rec">
-  <div class="wrap">
-    <div class="kicker rv">Education</div>
-    <h2 class="rv">Little <em>lights</em></h2>
-    <div class="rows">
-      <div class="row rv"><b>Indian Institute Of Technology Bhilai</b><span>Volunteer at Google Cloud Study Jam<br>Core Member Of Table Tennis</span></div>
-      <div class="row rv"><b>Delhi Public School</b><span></span></div>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT / NIGHT -->
-<section class="night-s" id="contact">
-  <canvas class="snow" id="snow"></canvas>
-  <div class="wrap" style="position:relative;z-index:6">
-    <div class="kicker rv">Say hello</div>
-    <h2 class="rv">Want to <em>connect </em>to me?</h2>
-    <div class="contact rv">
-      <a class="cbtn main" href="mailto:kajalkbiju25@gmail.com"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>adiityakumarrr@gmail.com</a>
-      <a class="cbtn" href="https://www.linkedin.com/in/adiityakumarrr/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="cbtn" href="https://github.com/gamedevaadi" target="_blank" rel="noopener">GitHub</a>
-    </div>
-    <div class="meta rv">Bhilai, India</div>
-  </div>
-
-  <div class="plume" id="plume">
-    <i style="left:20%;width:34%;height:70%;background:radial-gradient(#82b9e7,transparent 70%)"></i>
-    <i style="left:46%;width:30%;height:85%;background:radial-gradient(#3976bd,rgba(57,118,189,0) 70%);animation-delay:-1.4s"></i>
-    <i style="left:8%;width:44%;height:50%;background:radial-gradient(#ffc36b,transparent 70%);animation-delay:-2.2s"></i>
-    <i style="left:30%;width:40%;height:42%;background:radial-gradient(#eaf5ff,transparent 70%);animation-delay:-.6s"></i>
-    <i style="left:2%;width:24%;height:80%;background:radial-gradient(#69b5a8,transparent 70%);animation-delay:-3s;opacity:.7"></i>
-    <i style="left:60%;width:26%;height:60%;background:radial-gradient(#a9c7e3,transparent 70%);animation-delay:-2.6s;opacity:.7"></i>
-  </div>
-  <svg class="village" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <defs><linearGradient id="snowg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8eaf8"/><stop offset="1" stop-color="#82add0"/></linearGradient>
-      <radialGradient id="lg"><stop offset="0" stop-color="#ffe9a0"/><stop offset="1" stop-color="#ffb347"/></radialGradient>
-      <filter id="soft"><feGaussianBlur stdDeviation="1"/></filter></defs>
-    <g stroke="#547c9d" stroke-width="2" fill="none" opacity=".75"><path d="M1080 520 L1080 280 M1080 340 L1040 300 M1080 320 L1120 270 M1080 380 L1030 350 M1080 360 L1130 330"/><path d="M60 520 L60 360 M60 400 L30 370 M60 390 L90 360"/></g>
-    <path d="M0 470 Q300 440 600 462 T1200 450 L1200 520 L0 520Z" fill="url(#snowg)"/>
-    <!-- small house -->
-    <g transform="translate(160,330)"><path d="M0 70 L70 20 L140 70 L140 135 L0 135Z" fill="#9fc4e2"/><path d="M0 70 L70 20 L140 70" fill="none" stroke="#eaf5ff" stroke-width="2"/><rect x="20" y="92" width="16" height="30" fill="#e5a15f"/><rect x="100" y="92" width="14" height="28" fill="#e5a15f"/><rect x="104" y="40" width="12" height="22" fill="#9fc4e2"/></g>
-    <!-- big house -->
-    <g transform="translate(560,250)"><path d="M0 120 L150 10 L300 120 L300 215 L0 215Z" fill="#6f9fc3"/><path d="M150 10 L300 120 L300 215" fill="none" stroke="#eaf5ff" stroke-width="2"/>
-      <rect class="lw" x="206" y="52" width="22" height="44" rx="2" fill="url(#lg)"/><rect class="lw" x="60" y="150" width="30" height="42" rx="2" fill="url(#lg)"/><rect class="lw" x="120" y="150" width="30" height="42" rx="2" fill="url(#lg)"/><rect class="lw" x="230" y="150" width="26" height="42" rx="2" fill="url(#lg)"/></g>
-    <g transform="translate(430,330)"><path d="M0 70 L100 40 L100 135 L0 135Z" fill="#9fc4e2"/><rect x="40" y="90" width="22" height="30" fill="url(#lg)" class="lw"/></g>
-  </svg>
-</section>
-
-<div id="pal"><div class="pbox"><input id="pin" placeholder="type a command, or help" autocomplete="off" spellcheck="false"><div id="pout"></div></div></div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="script.js" defer></script>
 </body>
