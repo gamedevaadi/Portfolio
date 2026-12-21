@@ -4,10 +4,10 @@
    1. Helpers
    2. Header & scroll spy
    3. Mobile menu
-   4. Scroll reveals
-   5. Hero constellation canvas
-   6. Hero portrait parallax
-   7. Ghost cursors — the signature interaction
+   4. Agent cursors
+   5. Section construction
+   6. Portrait parallax
+   7. Snowfall
    ========================================================================== */
 (() => {
   'use strict';
@@ -16,9 +16,9 @@
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
   const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
-  const rand = (a, b) => a + Math.random() * (b - a);
-  const pick = (arr) => arr[(Math.random() * arr.length) | 0];
   const mqReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+  const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
   /* ---------- 2. Header state & scroll spy ---------- */
   const header = $('#header');
@@ -89,150 +89,220 @@
     if (window.innerWidth > 900 && menuOpen) setMenu(false);
   });
 
-  /* ---------- 4. Scroll reveals ---------- */
-  const revealEls = $$('[data-reveal]');
-  if ('IntersectionObserver' in window && !mqReduce.matches) {
-    const io = new IntersectionObserver((entries, obs) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-in');
-          obs.unobserve(entry.target);
-        }
-      });
-    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.08 });
-    revealEls.forEach((el) => io.observe(el));
-  } else {
-    revealEls.forEach((el) => el.classList.add('is-in'));
-  }
+  /* ---------- 4. Agent cursors ---------- */
+  const mqCoarse = window.matchMedia('(hover: none), (pointer: coarse)');
+  const mqNarrow = window.matchMedia('(max-width: 767px)');
+  const canRunAgents = () => !mqCoarse.matches && !mqNarrow.matches && !mqReduce.matches;
 
-  /* ---------- 5. Hero constellation canvas ---------- */
-  const initHeroCanvas = () => {
-    const canvas = $('#hero-canvas');
-    const hero = $('#top');
-    if (!canvas || !hero) return;
-    const ctx = canvas.getContext && canvas.getContext('2d');
-    if (!ctx) return;
+  const AGENT_SPECS = [
+    { id: 'designer', name: 'Designer', color: '#2F6BFF' },
+    { id: 'developer', name: 'Developer', color: '#E8511B' },
+    { id: 'artist', name: 'Visual Artist', color: '#0FBF7F' },
+    { id: 'director', name: 'Creative Director', color: '#FF4D6D' }
+  ];
 
-    let w = 0, h = 0, nodes = [], raf = 0, last = 0;
-    let running = false, onScreen = true;
+  let agentLayer = null;
+  let agents = [];
 
-    const seed = () => {
-      const count = Math.round(clamp((w * h) / 30000, 16, 54));
-      nodes = [];
-      const palette = ['47,107,255,', '124,92,255,', '255,107,53,', '15,191,127,', '255,77,109,'];
-      for (let i = 0; i < count; i++) {
-        const accent = Math.random() < 0.22;
-        nodes.push({
-          x: Math.random() * w,
-          y: Math.random() * h,
-          vx: (Math.random() - 0.5) * 0.26,
-          vy: (Math.random() - 0.5) * 0.26,
-          r: accent ? 2.4 + Math.random() * 1.2 : 1.4 + Math.random() * 1.1,
-          c: accent ? pick(palette) : '18,19,42,',
-          a: accent ? 0.55 : 0.22
-        });
-      }
-    };
-
-    const draw = (move) => {
-      ctx.clearRect(0, 0, w, h);
-      const link = Math.min(170, Math.max(110, w * 0.085));
-      const link2 = link * link;
-
-      for (let i = 0; i < nodes.length; i++) {
-        const a = nodes[i];
-        if (move) {
-          a.x += a.vx; a.y += a.vy;
-          if (a.x < -24) a.x = w + 24; else if (a.x > w + 24) a.x = -24;
-          if (a.y < -24) a.y = h + 24; else if (a.y > h + 24) a.y = -24;
-        }
-        for (let j = i + 1; j < nodes.length; j++) {
-          const b = nodes[j];
-          const dx = a.x - b.x, dy = a.y - b.y;
-          const d2 = dx * dx + dy * dy;
-          if (d2 < link2) {
-            const alpha = (1 - Math.sqrt(d2) / link) * 0.12;
-            ctx.strokeStyle = 'rgba(80,110,230,' + alpha.toFixed(3) + ')';
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.stroke();
-          }
-        }
-      }
-      for (let i = 0; i < nodes.length; i++) {
-        const a = nodes[i];
-        ctx.fillStyle = 'rgba(' + a.c + a.a + ')';
-        ctx.beginPath();
-        ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    };
-
-    const resize = () => {
-      const rect = hero.getBoundingClientRect();
-      w = Math.max(1, Math.round(rect.width));
-      h = Math.max(1, Math.round(rect.height));
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
-      canvas.style.width = w + 'px';
-      canvas.style.height = h + 'px';
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      seed();
-      if (!running) draw(false);
-    };
-
-    const frame = (now) => {
-      if (!running) return;
-      raf = requestAnimationFrame(frame);
-      if (now - last < 30) return; /* ~30fps is plenty for a slow drift */
-      last = now;
-      draw(true);
-    };
-    const start = () => {
-      if (running || mqReduce.matches || !onScreen || document.hidden) return;
-      running = true;
-      last = performance.now();
-      raf = requestAnimationFrame(frame);
-    };
-    const stop = () => {
-      running = false;
-      if (raf) cancelAnimationFrame(raf);
-      raf = 0;
-    };
-
-    resize();
-    start();
-
-    let resizeRaf = 0;
-    window.addEventListener('resize', () => {
-      cancelAnimationFrame(resizeRaf);
-      resizeRaf = requestAnimationFrame(() => { stop(); resize(); start(); });
-    }, { passive: true });
-
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) stop(); else start();
-    });
-
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver((entries) => {
-        onScreen = entries[0].isIntersecting;
-        if (onScreen) start(); else stop();
-      }, { threshold: 0 });
-      io.observe(hero);
+  const ensureAgents = () => {
+    if (!agentLayer) {
+      agentLayer = document.createElement('div');
+      agentLayer.className = 'agents';
+      agentLayer.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(agentLayer);
     }
-
-    const onReduceChange = () => {
-      stop();
-      if (mqReduce.matches) draw(false);
-      else start();
-    };
-    if (mqReduce.addEventListener) mqReduce.addEventListener('change', onReduceChange);
+    if (agents.length) return;
+    agents = AGENT_SPECS.map((spec) => {
+      const el = document.createElement('div');
+      el.className = 'agent';
+      el.style.setProperty('--ac', spec.color);
+      el.innerHTML =
+        '<span class="agent-ring"></span>' +
+        '<span class="agent-dot"></span>' +
+        '<span class="agent-label"><b></b><span class="agent-action"></span></span>';
+      $('b', el).textContent = spec.name;
+      agentLayer.appendChild(el);
+      return {
+        ...spec, el,
+        actionEl: $('.agent-action', el),
+        x: window.innerWidth * 0.5,
+        y: window.innerHeight * 0.5,
+        queue: Promise.resolve()
+      };
+    });
   };
 
-  /* ---------- 6. Hero portrait parallax ---------- */
+  const clearAgents = () => {
+    if (agentLayer) agentLayer.remove();
+    agentLayer = null;
+    agents = [];
+  };
+
+  const moveAgent = (a, x, y, dur) => new Promise((resolve) => {
+    const sx = a.x, sy = a.y;
+    const dx = x - sx, dy = y - sy;
+    const len = Math.hypot(dx, dy) || 1;
+    const bow = Math.min(110, len * 0.2) * (a.id === 'artist' || a.id === 'director' ? -1 : 1);
+    const cx = (sx + x) / 2 - (dy / len) * bow;
+    const cy = (sy + y) / 2 + (dx / len) * bow;
+    const t0 = performance.now();
+    const tick = (now) => {
+      const t = clamp((now - t0) / dur, 0, 1);
+      const e = easeInOutCubic(t);
+      const bx = (1 - e) * (1 - e) * sx + 2 * (1 - e) * e * cx + e * e * x;
+      const by = (1 - e) * (1 - e) * sy + 2 * (1 - e) * e * cy + e * e * y;
+      a.el.style.transform = 'translate3d(' + bx.toFixed(2) + 'px,' + by.toFixed(2) + 'px,0)';
+      if (t < 1) requestAnimationFrame(tick);
+      else { a.x = x; a.y = y; resolve(); }
+    };
+    requestAnimationFrame(tick);
+  });
+
+  const clickAgent = async (a) => {
+    a.el.classList.add('is-clicking');
+    const ripple = document.createElement('span');
+    ripple.className = 'agent-ripple';
+    a.el.appendChild(ripple);
+    await wait(170);
+    a.el.classList.remove('is-clicking');
+    setTimeout(() => ripple.remove(), 620);
+    await wait(130);
+  };
+
+  const focusPoint = (rect) => ({
+    x: clamp(rect.right - Math.min(rect.width * 0.1, 26), 26, window.innerWidth - 26),
+    y: clamp(rect.top + Math.min(rect.height * 0.22, 42), 86, window.innerHeight - 26)
+  });
+
+  const runBeat = async (a, beat) => {
+    const el = beat.el;
+    if (!el || !el.isConnected) return;
+    const rect = el.getBoundingClientRect();
+    if (rect.bottom < 80 || rect.top > window.innerHeight - 30) return;
+    const p = focusPoint(rect);
+    a.actionEl.textContent = beat.action || '';
+    a.el.classList.toggle('is-flipped', p.x > window.innerWidth - 240);
+    a.el.classList.add('is-active');
+    await moveAgent(a, p.x, p.y, 680 + Math.random() * 200);
+    await wait(170);
+    await clickAgent(a);
+    if (beat.framed) {
+      el.style.setProperty('--frame', a.color);
+      el.classList.add('is-framed');
+      setTimeout(() => el.classList.remove('is-framed'), 1000);
+    }
+  };
+
+  const runAgents = (beats, teamIds) => {
+    if (!canRunAgents() || !beats.length) return;
+    ensureAgents();
+    const team = teamIds.map((id) => agents.find((a) => a.id === id)).filter(Boolean);
+    if (!team.length) return;
+    beats.forEach((beat, i) => {
+      const a = team[i % team.length];
+      const delay = i * 330;
+      setTimeout(() => {
+        a.queue = a.queue.then(() => runBeat(a, beat));
+      }, delay);
+    });
+    const finishAt = beats.length * 330 + 1800;
+    setTimeout(() => {
+      team.forEach((a) => {
+        a.queue = a.queue.then(async () => {
+          await wait(420);
+          a.el.classList.remove('is-active');
+        });
+      });
+    }, finishAt);
+  };
+
+  const onAgentMqChange = () => {
+    if (canRunAgents()) return;
+    clearAgents();
+  };
+  [mqCoarse, mqNarrow, mqReduce].forEach((mq) => {
+    if (mq.addEventListener) mq.addEventListener('change', onAgentMqChange);
+    else if (mq.addListener) mq.addListener(onAgentMqChange);
+  });
+
+  /* ---------- 5. Section construction ---------- */
+  const BEATS = {
+    about: [
+      { sel: '.about-lead .display', action: 'setting type', framed: true },
+      { sel: '.about-body p', action: 'writing copy' },
+      { sel: '.facts', action: 'aligning grid' }
+    ],
+    experience: [
+      { sel: '.section-intro .display', action: 'laying out' },
+      { sel: '.timeline .tl-item:nth-child(1)', action: 'building timeline' },
+      { sel: '.award:nth-child(1)', action: 'marking wins', framed: true },
+      { sel: '.cert-list', action: 'filing certs' }
+    ],
+    skills: [
+      { sel: '.section-intro .display', action: 'setting type' },
+      { sel: '.skill-grid', action: 'arranging tools' },
+      { sel: '.skills-also', action: 'adding notes' }
+    ],
+    contact: [
+      { sel: '.contact-title', action: 'composing', framed: true },
+      { sel: '.contact-email', action: 'wiring mail' },
+      { sel: '.contact-links', action: 'linking out' }
+    ]
+  };
+  const TEAMS = {
+    about: ['designer', 'artist'],
+    experience: ['developer', 'director', 'designer'],
+    skills: ['developer', 'artist'],
+    contact: ['director', 'designer']
+  };
+
+  const constructSection = (section) => {
+    const items = $$('[data-reveal]', section);
+    if (!items.length) return;
+    if (!canRunAgents()) {
+      items.forEach((el) => el.classList.add('is-in'));
+      return;
+    }
+    items.forEach((el, i) => setTimeout(() => el.classList.add('is-in'), 160 + i * 170));
+    const beats = (BEATS[section.id] || [])
+      .map((b) => ({ ...b, el: $(b.sel, section) }))
+      .filter((b) => b.el);
+    runAgents(beats, TEAMS[section.id] || ['designer', 'developer']);
+  };
+
+  const initConstruction = () => {
+    const sections = $$('main .section, .contact');
+    if (!('IntersectionObserver' in window) || mqReduce.matches) {
+      $$('[data-reveal]').forEach((el) => el.classList.add('is-in'));
+      return;
+    }
+    sections.forEach((section) => {
+      if (!$$('[data-reveal]', section).length) return;
+      let built = false;
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting || built) return;
+          built = true;
+          io.disconnect();
+          constructSection(section);
+        });
+      }, { rootMargin: '0px 0px -12% 0px', threshold: 0.12 });
+      io.observe(section);
+    });
+  };
+
+  const heroCameo = () => {
+    if (!canRunAgents()) return;
+    setTimeout(() => {
+      runAgents([
+        { el: $('.hero-title'), action: 'setting type' },
+        { el: $('.portrait'), action: 'framing portrait', framed: true },
+        { el: $('.hero-actions'), action: 'polishing' }
+      ].filter((b) => b.el), ['designer', 'director']);
+    }, 1100);
+  };
+
+  /* ---------- 6. Portrait parallax ---------- */
   const initHeroParallax = () => {
     const visual = $('#hero-visual');
     const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
@@ -263,254 +333,134 @@
     window.addEventListener('blur', reset);
   };
 
-  /* ---------- 7. Ghost cursors ---------- */
-  const initGhostCursors = () => {
-    const layer = $('#cursors');
-    if (!layer) return;
+  /* ---------- 7. Snowfall ---------- */
+  const initSnow = () => {
+    const canvas = $('#snow');
+    if (!canvas) return;
+    const ctx = canvas.getContext && canvas.getContext('2d');
+    if (!ctx) return;
 
-    /* Each cursor has its own colour, rhythm and wobble so they never move in sync */
-    const SPECS = [
-      { name: 'Aditya',    color: '#2F6BFF', ease: 0.052, lag: 0.020, wobble: 16, freq: 0.90, phase: 0.4 },
-      { name: 'Explorer',  color: '#FF6B35', ease: 0.040, lag: 0.016, wobble: 24, freq: 0.70, phase: 2.1 },
-      { name: 'Developer', color: '#0FBF7F', ease: 0.066, lag: 0.026, wobble: 12, freq: 1.15, phase: 4.0 },
-      { name: 'Builder',   color: '#FF4D6D', ease: 0.048, lag: 0.018, wobble: 19, freq: 0.82, phase: 5.3 }
-    ];
+    let w = 0, h = 0, dpr = 1, flakes = [], raf = 0, last = 0, running = false;
+    let px = 0, py = 0, tx = 0, ty = 0;
+    const mqFine = window.matchMedia('(hover: hover) and (pointer: fine)');
 
-    const mqCoarse = window.matchMedia('(hover: none), (pointer: coarse)');
-    const mqNarrow = window.matchMedia('(max-width: 767px)');
-    const canRun = () => !mqCoarse.matches && !mqNarrow.matches && !mqReduce.matches;
+    /* One soft flake sprite, reused at every depth */
+    const sprite = (() => {
+      const size = 96;
+      const c = document.createElement('canvas');
+      c.width = c.height = size;
+      const g = c.getContext('2d');
+      const grad = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+      grad.addColorStop(0, 'rgba(255,255,255,.95)');
+      grad.addColorStop(.32, 'rgba(238,244,255,.6)');
+      grad.addColorStop(.68, 'rgba(176,198,232,.2)');
+      grad.addColorStop(1, 'rgba(160,185,225,0)');
+      g.fillStyle = grad;
+      g.beginPath(); g.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2); g.fill();
+      return c;
+    })();
 
-    let active = false;
-    let cursors = [];
-    let hotspots = [];
-    let raf = 0, lastTime = 0, lastHotspot = 0, running = false;
-    let vw = 0, vh = 0;
-    const pointer = { x: -9999, y: -9999, active: false };
-
-    /* Interactive targets the cursors can drift toward and "hover" */
-    const refreshHotspots = () => {
-      const next = [];
-      $$('a[href], button:not([disabled]), [data-cursor-hint]').forEach((el) => {
-        if (layer.contains(el) || el.closest('[inert]')) return;
-        const cs = getComputedStyle(el);
-        if (cs.visibility === 'hidden' || cs.display === 'none') return;
-        const r = el.getBoundingClientRect();
-        if (r.width < 4 || r.height < 4) return;
-        if (r.bottom < -20 || r.top > vh + 20) return;
-        next.push({
-          el,
-          x: r.left, y: r.top, w: r.width, h: r.height,
-          hint: el.dataset.cursorHint || (el.tagName === 'BUTTON' ? 'Click' : 'Open')
+    const seed = () => {
+      const count = Math.round(clamp((w * h) / 14000, 70, 170));
+      flakes = [];
+      for (let i = 0; i < count; i++) {
+        const z = Math.pow(Math.random(), 0.85); /* depth: 0 far → 1 near */
+        flakes.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          z,
+          r: 0.8 + z * 2.8,
+          vy: 12 + z * 54,
+          sway: 6 + z * 22,
+          freq: 0.25 + Math.random() * 0.7,
+          phase: Math.random() * Math.PI * 2,
+          a: 0.12 + z * 0.55
         });
-      });
-      hotspots = next;
+      }
     };
 
-    const pickTarget = (s, now) => {
-      s.settled = false;
-      s.hoverEl = null;
-      /* Keep targets apart so cursors explore different parts of the page */
-      const others = cursors.filter((c) => c !== s);
-      const crowded = (x, y, min) => others.some((c) => Math.hypot(c.tx - x, c.ty - y) < min);
-      const inView = hotspots.filter((h) =>
-        h.y + h.h > 60 && h.y < vh - 20 && !crowded(h.x + h.w / 2, h.y + h.h / 2, 140)
-      );
-      /* Around half the time, drift toward something interactive to inspect it */
-      if (inView.length && Math.random() < 0.5) {
-        const h = pick(inView);
-        const padX = Math.min(18, h.w * 0.25);
-        const padY = Math.min(12, h.h * 0.25);
-        s.tx = clamp(h.x + rand(padX, h.w - padX), 24, Math.max(30, vw - 40));
-        s.ty = clamp(h.y + rand(padY, h.h - padY), 84, Math.max(96, vh - 40));
-      } else {
-        let x = rand(48, Math.max(60, vw - 150));
-        let y = rand(92, Math.max(120, vh - 70));
-        for (let i = 0; i < 8 && crowded(x, y, 160); i++) {
-          x = rand(48, Math.max(60, vw - 150));
-          y = rand(92, Math.max(120, vh - 70));
+    const draw = (now, move) => {
+      const dt = move ? Math.min(48, now - last) / 1000 : 0;
+      last = now;
+      const t = now / 1000;
+      px += (tx - px) * 0.045;
+      py += (ty - py) * 0.045;
+      ctx.clearRect(0, 0, w, h);
+      for (let i = 0; i < flakes.length; i++) {
+        const f = flakes[i];
+        if (move) {
+          f.y += f.vy * dt;
+          f.x += Math.sin(t * f.freq + f.phase) * f.sway * dt;
+          if (f.y > h + 50) { f.y = -50; f.x = Math.random() * w; }
+          if (f.x < -60) f.x = w + 60; else if (f.x > w + 60) f.x = -60;
         }
-        s.tx = x;
-        s.ty = y;
+        const s = f.r * 7.5;
+        const ox = px * f.z * 16, oy = py * f.z * 10;
+        ctx.globalAlpha = f.a;
+        ctx.drawImage(sprite, f.x - s / 2 + ox, f.y - s / 2 + oy, s, s);
       }
-      s.easeNow = s.spec.ease * rand(0.82, 1.28);
-      s.retargetAt = now + rand(3200, 6800);
+      ctx.globalAlpha = 1;
     };
 
-    const makeCursor = (spec, index) => {
-      const root = document.createElement('div');
-      root.className = 'gc';
-      root.style.setProperty('--gc', spec.color);
-      root.style.transitionDelay = (0.5 + index * 0.2) + 's';
-      root.innerHTML =
-        '<span class="gc-ring"></span>' +
-        '<span class="gc-arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.6 19.2 11l-6.3 1.9-3 6.4z"/></svg></span>' +
-        '<span class="gc-label"><b class="gc-name"></b><span class="gc-hint"></span></span>';
-      $('.gc-name', root).textContent = spec.name;
-      layer.appendChild(root);
-
-      const x = rand(vw * 0.18, vw * 0.82);
-      const y = rand(vh * 0.22, vh * 0.8);
-      const s = {
-        spec, root,
-        ring: $('.gc-ring', root),
-        hint: $('.gc-hint', root),
-        x, y, rx: x, ry: y, tx: x, ty: y,
-        easeNow: spec.ease, settled: false, retargetAt: 0, hoverEl: null,
-        phase: spec.phase + rand(-0.3, 0.3)
-      };
-      pickTarget(s, 0);
-      s.retargetAt = 2200 + index * 700; /* stagger the first moves */
-      s.root.classList.add('is-on');
-      return s;
-    };
-
-    const updateCursor = (s, now, dt) => {
-      const f = dt / 16.667;
-      const k = 1 - Math.pow(1 - s.easeNow, f);
-      const kr = 1 - Math.pow(1 - s.spec.lag, f);
-      const dx = s.tx - s.x, dy = s.ty - s.y;
-      const dist = Math.hypot(dx, dy);
-
-      if (now >= s.retargetAt) pickTarget(s, now);
-
-      /* Organic wobble: offset the goal along the perpendicular while travelling */
-      let gx = s.tx, gy = s.ty;
-      if (dist > 1) {
-        const t = now * 0.001;
-        const wob = Math.sin(t * s.spec.freq + s.phase) * s.spec.wobble * Math.min(1, dist / 150);
-        gx += (-dy / dist) * wob;
-        gy += (dx / dist) * wob;
-      }
-      s.x += (gx - s.x) * k;
-      s.y += (gy - s.y) * k;
-
-      /* Gently step away from the real pointer so the two never fight */
-      if (pointer.active) {
-        const px = s.x - pointer.x, py = s.y - pointer.y;
-        const pd = Math.hypot(px, py);
-        if (pd < 120 && pd > 0.01) {
-          const push = (1 - pd / 120) * 46 * f;
-          s.x += (px / pd) * push;
-          s.y += (py / pd) * push;
-        }
-      }
-      s.x = clamp(s.x, 10, Math.max(11, vw - 10));
-      s.y = clamp(s.y, 10, Math.max(11, vh - 10));
-
-      /* Trailing ring lags behind the arrow */
-      s.rx += (s.x - s.rx) * kr;
-      s.ry += (s.y - s.ry) * kr;
-
-      /* Linger for a moment once a target is reached */
-      if (dist < 26 && !s.settled) {
-        s.settled = true;
-        s.retargetAt = Math.max(s.retargetAt, now + rand(650, 2100));
-      }
-
-      /* Proximity hover over buttons, links and key elements */
-      let hover = null;
-      for (let i = 0; i < hotspots.length; i++) {
-        const h = hotspots[i];
-        if (s.x > h.x - 14 && s.x < h.x + h.w + 14 && s.y > h.y - 14 && s.y < h.y + h.h + 14) {
-          hover = h;
-          break;
-        }
-      }
-      if (hover !== s.hoverEl) {
-        s.hoverEl = hover;
-        s.root.classList.toggle('is-hover', !!hover);
-        s.hint.textContent = hover ? hover.hint : '';
-      }
-
-      s.root.style.transform = 'translate3d(' + s.x.toFixed(2) + 'px,' + s.y.toFixed(2) + 'px,0)';
-      s.ring.style.transform = 'translate3d(' + (s.rx - s.x).toFixed(2) + 'px,' + (s.ry - s.y).toFixed(2) + 'px,0)';
+    const resize = () => {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      canvas.style.width = w + 'px';
+      canvas.style.height = h + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      seed();
+      if (!running) draw(performance.now(), false);
     };
 
     const frame = (now) => {
       if (!running) return;
       raf = requestAnimationFrame(frame);
-      const dt = Math.min(48, now - lastTime || 16.667);
-      lastTime = now;
-      if (now - lastHotspot > 450) {
-        lastHotspot = now;
-        refreshHotspots();
-      }
-      for (let i = 0; i < cursors.length; i++) updateCursor(cursors[i], now, dt);
+      draw(now, true);
     };
-
     const start = () => {
-      if (running || !active || document.hidden) return;
+      if (running || mqReduce.matches || document.hidden) return;
       running = true;
-      lastTime = performance.now();
-      lastHotspot = 0;
+      last = performance.now();
       raf = requestAnimationFrame(frame);
     };
     const stop = () => {
       running = false;
       if (raf) cancelAnimationFrame(raf);
       raf = 0;
+      ctx.clearRect(0, 0, w, h);
     };
 
-    const onPointerMove = (e) => {
-      pointer.x = e.clientX;
-      pointer.y = e.clientY;
-      pointer.active = true;
-    };
-    const onPointerLeave = () => { pointer.active = false; };
-    const onVisibility = () => { if (document.hidden) stop(); else start(); };
-    const onResize = () => {
-      vw = window.innerWidth;
-      vh = window.innerHeight;
-      cursors.forEach((s) => {
-        s.x = clamp(s.x, 10, Math.max(11, vw - 10));
-        s.y = clamp(s.y, 10, Math.max(11, vh - 10));
-        s.tx = clamp(s.tx, 24, Math.max(30, vw - 40));
-        s.ty = clamp(s.ty, 84, Math.max(96, vh - 40));
-      });
-      refreshHotspots();
-    };
+    resize();
+    start();
 
-    const enable = () => {
-      if (active || !canRun()) return;
-      active = true;
-      vw = window.innerWidth;
-      vh = window.innerHeight;
-      layer.innerHTML = '';
-      refreshHotspots();
-      cursors = SPECS.map((spec, i) => makeCursor(spec, i));
-      window.addEventListener('resize', onResize, { passive: true });
-      window.addEventListener('pointermove', onPointerMove, { passive: true });
-      document.addEventListener('pointerleave', onPointerLeave);
-      document.addEventListener('visibilitychange', onVisibility);
-      start();
-    };
+    let resizeRaf = 0;
+    window.addEventListener('resize', () => {
+      cancelAnimationFrame(resizeRaf);
+      resizeRaf = requestAnimationFrame(resize);
+    }, { passive: true });
 
-    const disable = () => {
-      if (!active) return;
-      active = false;
-      stop();
-      window.removeEventListener('resize', onResize);
-      window.removeEventListener('pointermove', onPointerMove);
-      document.removeEventListener('pointerleave', onPointerLeave);
-      document.removeEventListener('visibilitychange', onVisibility);
-      cursors = [];
-      hotspots = [];
-      pointer.active = false;
-      layer.innerHTML = '';
-    };
-
-    const onMqChange = () => { if (canRun()) enable(); else disable(); };
-    [mqCoarse, mqNarrow, mqReduce].forEach((mq) => {
-      if (mq.addEventListener) mq.addEventListener('change', onMqChange);
-      else if (mq.addListener) mq.addListener(onMqChange);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stop(); else start();
     });
 
-    if (canRun()) enable();
-    else layer.innerHTML = '';
+    if (mqFine.matches) {
+      window.addEventListener('pointermove', (e) => {
+        tx = (e.clientX / window.innerWidth - 0.5) * 2;
+        ty = (e.clientY / window.innerHeight - 0.5) * 2;
+      }, { passive: true });
+      document.addEventListener('pointerleave', () => { tx = 0; ty = 0; });
+    }
+
+    const onReduce = () => { if (mqReduce.matches) stop(); else start(); };
+    if (mqReduce.addEventListener) mqReduce.addEventListener('change', onReduce);
   };
 
   /* ---------- Boot ---------- */
-  initHeroCanvas();
+  initConstruction();
+  heroCameo();
   initHeroParallax();
-  initGhostCursors();
+  initSnow();
 })();
