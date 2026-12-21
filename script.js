@@ -89,6 +89,27 @@
     if (window.innerWidth > 900 && menuOpen) setMenu(false);
   });
 
+  /* theme toggle */
+  const themeToggle = $('#theme-toggle');
+  const root = document.documentElement;
+  const themeMeta = $('meta[name="theme-color"]');
+  const applyTheme = (dark, persist) => {
+    if (dark) root.dataset.theme = 'dark';
+    else delete root.dataset.theme;
+    themeToggle.setAttribute('aria-pressed', String(dark));
+    themeToggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    if (themeMeta) themeMeta.setAttribute('content', dark ? '#12141C' : '#FFFFFF');
+    if (persist) {
+      try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+    }
+  };
+  let isDark = root.dataset.theme === 'dark';
+  applyTheme(isDark, false);
+  themeToggle.addEventListener('click', () => {
+    isDark = !isDark;
+    applyTheme(isDark, true);
+  });
+
   /* ---------- 4. Agent cursors ---------- */
   const mqCoarse = window.matchMedia('(hover: none), (pointer: coarse)');
   const mqNarrow = window.matchMedia('(max-width: 767px)');

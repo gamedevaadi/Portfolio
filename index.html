@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aditya Kumar — Software Engineer &amp; Builder</title>
+<title>Aditya Kumar</title>
 <meta name="description" content="Portfolio of Aditya Kumar — software engineer and Mechanical Engineering undergraduate at IIT Bhilai, building at the intersection of software, AI and ideas.">
 <meta name="author" content="Aditya Kumar">
 <meta name="theme-color" content="#FFFFFF">
@@ -18,9 +18,19 @@
 <meta name="twitter:title" content="Aditya Kumar — Software Engineer &amp; Builder">
 <meta name="twitter:description" content="Building at the intersection of software, AI and ideas.">
 <meta name="twitter:image" content="https://adiityakumarrr.vercel.app/assets/portrait.jpg">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script>
+(() => {
+  try {
+    const saved = localStorage.getItem('theme');
+    const dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (dark) document.documentElement.dataset.theme = 'dark';
+  } catch (e) {}
+})();
+</script>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/portrait.webp" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="style.css">
@@ -35,7 +45,6 @@
   "url": "https://adiityakumarrr.vercel.app/",
   "sameAs": ["https://github.com/gamedevaadi", "https://www.linkedin.com/in/adiityakumarrr/"],
   "alumniOf": ["Indian Institute of Technology Bhilai", "Delhi Public School, Haridwar"],
-  "address": { "@type": "PostalAddress", "addressLocality": "Haridwar", "addressRegion": "Uttarakhand", "addressCountry": "IN" },
   "knowsAbout": ["Software Engineering", "Web Development", "Artificial Intelligence", "Machine Learning", "Cloud Computing", "Python", "JavaScript", "C", "TypeScript"],
   "affiliation": [
     { "@type": "Organization", "name": "OpenLake IIT Bhilai" },
@@ -61,6 +70,14 @@
     </nav>
 
     <div class="header-actions">
+      <a class="header-resume" href="assets/Aditya-Kumar-Resume.pdf" download aria-label="Download résumé (PDF)">
+        <span>Résumé</span>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+      </a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+        <svg class="icon icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="icon icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg>
+      </button>
       <a class="btn btn--ghost btn--sm header-cta" href="#contact" data-cursor-hint="Say hello">
         <span>Let's talk</span>
         <svg class="icon icon--ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
@@ -95,10 +112,6 @@
   <section class="hero" id="top">
     <div class="container hero-inner">
       <div class="hero-copy">
-        <p class="eyebrow hero-anim" style="--d:.05s">
-          <span class="eyebrow-muted">Haridwar, India</span>
-        </p>
-
         <h1 class="hero-title">
           <span class="hero-line"><span class="hero-line-in">Aditya</span></span>
           <span class="hero-line hero-line--italic"><span class="hero-line-in" style="--d:.14s"><em>Kumar</em><span class="hero-dot" aria-hidden="true">.</span></span></span>
@@ -141,11 +154,6 @@
             </picture>
           </figure>
         </div>
-        <p class="portrait-caption">
-          <span class="mono">Fig. 01</span>
-          <span class="portrait-caption-line" aria-hidden="true"></span>
-          <span class="mono">Aditya Kumar · IIT Bhilai</span>
-        </p>
       </div>
     </div>
 
@@ -171,24 +179,20 @@
           <p data-reveal>I'm an undergraduate at the <strong>Indian Institute of Technology Bhilai</strong>, studying Mechanical Engineering — though most of my time goes into writing code, exploring AI and shipping products people actually use.</p>
           <p data-reveal>My interests sit where <strong>software engineering, web development and product thinking</strong> meet. I enjoy the whole arc of a build: the first rough idea, the late-night bugs, and the moment someone else finds it useful.</p>
           <p data-reveal>I'm also drawn to the <strong>business side of technology</strong> — how products find their users, how small teams operate, and how a good idea becomes something sustainable. Hackathons and campus communities are where I learn that fastest.</p>
-          <p class="about-sign" data-reveal><span aria-hidden="true">—</span> Aditya Kumar, Haridwar</p>
+          <p class="about-sign" data-reveal><span aria-hidden="true">—</span> Aditya Kumar</p>
         </div>
       </div>
 
       <dl class="facts">
         <div data-reveal>
-          <dt>Based in</dt>
-          <dd>Haridwar, Uttarakhand</dd>
-        </div>
-        <div data-reveal style="--rd:.06s">
           <dt>Studying</dt>
           <dd>Mechanical Engineering, IIT Bhilai</dd>
         </div>
-        <div data-reveal style="--rd:.12s">
+        <div data-reveal style="--rd:.06s">
           <dt>Focused on</dt>
           <dd>Software, AI &amp; products</dd>
         </div>
-        <div data-reveal style="--rd:.18s">
+        <div data-reveal style="--rd:.12s">
           <dt>Off the clock</dt>
           <dd>Table tennis &amp; community</dd>
         </div>
@@ -498,8 +502,10 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span>© 2026 Aditya Kumar</span>
-      <span class="footer-mid">Designed &amp; built from scratch — HTML, CSS &amp; JavaScript</span>
+      <span class="footer-credit">
+        Designed by Aditya Kumar
+        <svg class="footer-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3S4.5 15.7 2.1 11.7C.45 8.9 1.9 5 5.5 5c2.05 0 3.3 1.15 3.82 2.1C9.84 6.15 11.08 5 13.14 5c3.6 0 5.05 3.9 3.4 6.7-2.4 4-9.54 8.6-9.54 8.6Z"/></svg>
+      </span>
       <a class="footer-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
