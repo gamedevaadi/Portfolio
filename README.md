@@ -1,33 +1,30 @@
 # Aditya Kumar — Portfolio
 
-Editorial, motion-driven personal portfolio for **Aditya Kumar**, Aspiring Software Developer and undergraduate at IIT Bhilai.
+Minimal, editorial personal portfolio for **Aditya Kumar**, software engineer and Mechanical Engineering undergraduate at IIT Bhilai.
 
 Live: [adiityakumarrr.vercel.app](https://adiityakumarrr.vercel.app/)
 
 ## Highlights
 
-- **Design** — warm paper palette, charcoal ink, a single vermilion accent, Instrument Serif display type paired with Manrope and JetBrains Mono.
-- **Hero** — editorial portrait composition with floating cards, a rotating sticker, pointer parallax and subtle tilt.
-- **Selected Work** — six case studies (DesignX, Khoj, Medly, Readme-Me, IIT Bhilai Health Centre, Windows 98 Simulator) with real screenshots, categories, tech tags and live/source links.
-- **Honours** — dark editorial list of four hackathon results: Gandhi Hackathon (1st), Alpha Arena (2nd), OpenLake 24-Hour Hackathon (3rd) and MLH Hacktoberfest (Top 5 of 31 teams).
-- **Toolkit & Journey** — honest skill groups (no progress bars) and a timeline for education, community involvement and activities.
-- **Contact** — "Have an idea? Let's build something." with email, LinkedIn, GitHub, location and résumé download.
-- **Motion** — CSS reveals, scroll progress, magnetic buttons, a desktop-only cursor ring and a command palette (`/` or `Ctrl/⌘ K`). All of it respects `prefers-reduced-motion` and simplifies on touch devices.
-- **Extras** — Konami code (or the palette) toggles a "dusk" theme; try typing `okta` or `wish`.
+- **Design** — warm ivory paper, charcoal ink, forest green and terracotta accents. Instrument Serif display type paired with Manrope and JetBrains Mono. Fine rules instead of cards, generous whitespace and a consistent spacing scale.
+- **Sections** — only what matters: Hero, About, Experience & Community (timeline + recognition + certifications), Skills (grouped tags, no progress bars) and Contact.
+- **Hero** — staggered serif headline reveal, portrait in an arched frame with subtle pointer parallax, and a lightweight constellation canvas in the background.
+- **Ghost cursors** — the signature interaction: four autonomous decorative cursors (Aditya, Explorer, Developer, Builder), each with its own colour, speed, wobble and trailing ring. They drift organically around the viewport, drift toward and "hover" buttons and links, and step away from the real pointer. Disabled on small/touch screens and under reduced motion.
+- **Navigation** — fixed header that gains a soft blur on scroll, animated active-section underline, and a full-screen mobile menu with focus handling and `inert`.
+- **Motion** — subtle reveals, button micro-interactions and smooth scrolling. Everything respects `prefers-reduced-motion`; the canvas pauses off-screen and when the tab is hidden.
 
 ## Stack
 
 Plain HTML, CSS and JavaScript. No framework, no build step, no dependencies.
 
 ```
-index.html                  markup + SEO metadata
-style.css                   design tokens, layout, motion, responsive + reduced-motion rules
-script.js                   reveals, scroll spy, mobile menu, parallax, palette, theme
+index.html                  markup + SEO metadata + structured data
+style.css                   design tokens, layout, components, ghost cursors, responsive + reduced-motion rules
+script.js                   header/scroll spy, mobile menu, reveals, hero canvas, parallax, ghost cursors
 assets/
-  portrait.webp / .jpg      processed portrait photo
+  portrait.webp / .jpg      portrait photo
   favicon.svg
   Aditya-Kumar-Resume.pdf   downloadable résumé
-  projects/*.webp           real project previews
 ```
 
 ## Run locally
@@ -43,6 +40,7 @@ The site is static and deploys as-is on Vercel (or any static host). Pushing to 
 
 ## Accessibility & performance
 
-- Semantic landmarks, skip link, single `h1`, logical heading order, labelled controls and focus-visible styles.
-- Images are optimised WebP with explicit dimensions, descriptive alt text and lazy loading below the fold.
-- Motion is disabled under `prefers-reduced-motion: reduce`; hover-dependent effects only run on fine pointers.
+- Semantic landmarks, skip link, single `h1`, logical heading order, labelled controls, descriptive alt text and visible focus styles.
+- Body text and muted metadata meet WCAG AA contrast; ghost cursors are `aria-hidden` and `pointer-events: none` so they never block clicks or selection.
+- The canvas is DPR-capped, throttled to ~30fps, paused off-screen or when hidden, and drawn once (static) under reduced motion.
+- Ghost-cursor listeners and animation frames are removed when the effect is disabled (resize below 768px, coarse pointer, reduced motion) and re-attached when conditions allow.
