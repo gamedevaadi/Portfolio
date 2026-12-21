@@ -6,9 +6,9 @@ Live: [adiityakumarrr.vercel.app](https://adiityakumarrr.vercel.app/)
 
 ## Highlights
 
-- **Design** — warm ivory paper, charcoal ink, forest green and terracotta accents. Instrument Serif display type paired with Manrope and JetBrains Mono. Fine rules instead of cards, generous whitespace and a consistent spacing scale.
+- **Design** — bright paper white with ink navy and a vivid accent system (electric blue, violet, coral, orange, fresh green, sunny yellow). Bricolage Grotesque display type paired with Instrument Serif accents, Manrope body copy and JetBrains Mono labels. Soft gradients, fine rules instead of card clutter, and a consistent spacing scale.
 - **Sections** — only what matters: Hero, About, Experience & Community (timeline + recognition + certifications), Skills (grouped tags, no progress bars) and Contact.
-- **Hero** — staggered serif headline reveal, portrait in an arched frame with subtle pointer parallax, and a lightweight constellation canvas in the background.
+- **Hero** — staggered display headline reveal, portrait in an arched gradient frame with sunny stickers and pointer parallax, and a lightweight colourful constellation canvas in the background.
 - **Ghost cursors** — the signature interaction: four autonomous decorative cursors (Aditya, Explorer, Developer, Builder), each with its own colour, speed, wobble and trailing ring. They drift organically around the viewport, drift toward and "hover" buttons and links, and step away from the real pointer. Disabled on small/touch screens and under reduced motion.
 - **Navigation** — fixed header that gains a soft blur on scroll, animated active-section underline, and a full-screen mobile menu with focus handling and `inert`.
 - **Motion** — subtle reveals, button micro-interactions and smooth scrolling. Everything respects `prefers-reduced-motion`; the canvas pauses off-screen and when the tab is hidden.

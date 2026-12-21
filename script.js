@@ -119,17 +119,17 @@
     const seed = () => {
       const count = Math.round(clamp((w * h) / 30000, 16, 54));
       nodes = [];
+      const palette = ['47,107,255,', '124,92,255,', '255,107,53,', '15,191,127,', '255,77,109,'];
       for (let i = 0; i < count; i++) {
-        const accent = Math.random() < 0.14;
-        const warm = Math.random() < 0.6;
+        const accent = Math.random() < 0.22;
         nodes.push({
           x: Math.random() * w,
           y: Math.random() * h,
           vx: (Math.random() - 0.5) * 0.26,
           vy: (Math.random() - 0.5) * 0.26,
           r: accent ? 2.4 + Math.random() * 1.2 : 1.4 + Math.random() * 1.1,
-          c: accent ? (warm ? '192,86,47,' : '43,90,72,') : '27,26,23,',
-          a: accent ? 0.5 : 0.26
+          c: accent ? pick(palette) : '18,19,42,',
+          a: accent ? 0.55 : 0.22
         });
       }
     };
@@ -151,8 +151,8 @@
           const dx = a.x - b.x, dy = a.y - b.y;
           const d2 = dx * dx + dy * dy;
           if (d2 < link2) {
-            const alpha = (1 - Math.sqrt(d2) / link) * 0.11;
-            ctx.strokeStyle = 'rgba(27,26,23,' + alpha.toFixed(3) + ')';
+            const alpha = (1 - Math.sqrt(d2) / link) * 0.12;
+            ctx.strokeStyle = 'rgba(80,110,230,' + alpha.toFixed(3) + ')';
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
@@ -270,10 +270,10 @@
 
     /* Each cursor has its own colour, rhythm and wobble so they never move in sync */
     const SPECS = [
-      { name: 'Aditya',    color: '#2B5A48', ease: 0.052, lag: 0.020, wobble: 16, freq: 0.90, phase: 0.4 },
-      { name: 'Explorer',  color: '#C0562F', ease: 0.040, lag: 0.016, wobble: 24, freq: 0.70, phase: 2.1 },
-      { name: 'Developer', color: '#A9762B', ease: 0.066, lag: 0.026, wobble: 12, freq: 1.15, phase: 4.0 },
-      { name: 'Builder',   color: '#3E4C63', ease: 0.048, lag: 0.018, wobble: 19, freq: 0.82, phase: 5.3 }
+      { name: 'Aditya',    color: '#2F6BFF', ease: 0.052, lag: 0.020, wobble: 16, freq: 0.90, phase: 0.4 },
+      { name: 'Explorer',  color: '#FF6B35', ease: 0.040, lag: 0.016, wobble: 24, freq: 0.70, phase: 2.1 },
+      { name: 'Developer', color: '#0FBF7F', ease: 0.066, lag: 0.026, wobble: 12, freq: 1.15, phase: 4.0 },
+      { name: 'Builder',   color: '#FF4D6D', ease: 0.048, lag: 0.018, wobble: 19, freq: 0.82, phase: 5.3 }
     ];
 
     const mqCoarse = window.matchMedia('(hover: none), (pointer: coarse)');
